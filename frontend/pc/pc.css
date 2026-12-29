@@ -1,0 +1,60 @@
+body { min-width:1060px; background:#f6f7fb }
+.store { min-height:100vh; --primary:#5744df; --primary-hover:#4433bc; --tint:#eeecff; background:linear-gradient(180deg,#f8f9ff,#f4f5fb); --text:#1e2444; color:var(--text); --line:#e6e8f3 }
+.limit { width:min(91%,1280px); margin-inline:auto }
+.brand,.store-nav .limit,.store-nav nav,.store-nav nav a,.portal-link,.assist,.store footer { display:flex; align-items:center }
+.brand { gap:9px; font-size:15px; letter-spacing:0; font-weight:700 }
+.wordmark { display:block; max-width:12em; font-size:13px; font-weight:700; line-height:1.35; letter-spacing:0 }
+.store .wordmark { max-width:none; font-size:16px; white-space:nowrap }
+.intro .wordmark { max-width:14em; margin-inline:auto; font-size:16px; color:#fff }
+.rail .wordmark { max-width:9.5em; font-size:12px; color:#fff }
+.brand img { width:34px }
+.store-nav { background:white; border-bottom:1px solid var(--line) }
+.store-nav .limit { height:76px }
+.store-nav nav { height:100%; gap:40px; margin-left:6% }
+.store-nav nav a { height:100%; font-size:15px; color:var(--secondary); font-weight:550; position:relative }
+.store-nav nav a.router-link-active,.store-nav a:hover,.assist:hover { color:var(--primary) }
+.store-nav nav a.router-link-active:after { content:''; position:absolute; inset:auto 0 0; height:3px; border-radius:5px 5px 0 0; background:currentColor }
+.assist { margin-left:auto; gap:7px; color:var(--secondary) }
+.portal-link { margin-left:25px; border:1px solid var(--stroke); border-radius:9px; padding:8px 14px; gap:9px; font-weight:550 }
+.store main { padding-top:clamp(28px,3vw,48px) }
+.store footer { justify-content:center; gap:7px; color:var(--muted); font-size:13px; padding:32px 0 }
+.store .btn.primary { background:linear-gradient(110deg,#5b4deb,#5540d4); box-shadow:0 5px 16px #5637dd20 }
+.store .btn.primary:hover:not(:disabled) { background:#4335c5; box-shadow:0 6px 19px #4433bc36 }
+.ops { --rail:218px; --gap:clamp(22px,2.4vw,40px); --radius:14px; --primary:#385be5; --tint:#edf1ff; --text:#17203a; --muted:#697793; --shadow:0 3px 9px #202f5e04 }
+.ops.narrow { --rail:76px }
+.rail { background:#141c35; color:white; width:var(--rail); position:fixed; inset:0 auto 0 0; display:flex; flex-direction:column; padding:0 15px; overflow:auto }
+.rail .brand { height:80px; padding-left:14px }
+.rail small { display:block; margin:29px 14px 12px; font-size:12px; letter-spacing:.8px; color:#94a1bf }
+.rail nav a,.rail-foot>* { display:flex; align-items:center; gap:13px; height:46px; border-radius:9px; margin-bottom:6px; padding:0 15px; color:#c6cfe5; font-weight:500; width:100% }
+.rail nav a:hover,.rail-foot>*:hover { background:#252e4d; color:white }
+.rail nav a.router-link-active { background:#4062ed; color:white; box-shadow:0 6px 18px #0f173950 }
+.rail-foot { margin-top:auto; padding:17px 0; border-top:1px solid #ffffff1a }
+.narrow .rail :is(span,small) { display:none }
+.narrow .rail :is(a,button) { justify-content:center; padding:0 }
+.ops-area { margin-left:var(--rail) }
+.ops-bar { display:flex; height:68px; align-items:center; gap:13px; padding:0 var(--gap); background:white; border-bottom:1px solid var(--line); color:var(--muted) }
+.ops-bar b { color:var(--text); font-weight:550 }
+.ops-bar button { margin-left:-6px }
+.ops-bar .omni { width:285px; min-height:36px; border-radius:9px; background:#f7f8fb; border-color:var(--line); margin-left:auto; gap:8px; padding:0 10px }
+.omni input { font-size:13px; padding:6px 0 }
+.omni kbd { font:12px 'Segoe UI',sans-serif; background:white; border:1px solid var(--stroke); border-radius:5px; padding:2px 6px }
+.ops-bar .operator { display:flex; align-items:center; border-left:1px solid var(--line); margin-left:9px; padding-left:20px; gap:8px; color:var(--text) }
+.operator svg { color:var(--primary) }
+.ops-area main { max-width:1600px; margin:auto; padding:25px var(--gap) 36px }
+.ops h1 { font-size:24px }
+.ops h2 { font-size:17px }
+.ops .page-head { margin-bottom:20px }
+.ops .card { border-color:#e4e9f2 }
+.ops .num { letter-spacing:-.3px }
+.ops td { height:54px }
+@media(max-height:820px) {
+  .store-nav .limit { height:65px }
+  .store main { padding-top:22px }
+  .store footer { padding:22px 0 }
+}
+@media(max-width:1190px) {
+  .ops { --rail:182px }
+  .limit { width:95% }
+  .ops .rail { padding-inline:10px }
+  .ops .rail nav a { gap:10px }
+}

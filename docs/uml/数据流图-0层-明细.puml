@@ -1,0 +1,32 @@
+@startuml 数据流图-0层-明细
+!include plantuml.cfg
+title 数据流图（0 层）· 加工与存储明细
+skinparam shadowing false
+top to bottom direction
+
+rectangle "1.0 订单管理" as F1 #FFF8E7
+rectangle "2.0 优惠计价" as F2 #FFF8E7
+rectangle "3.0 支付处理" as F3 #FFF8E7
+rectangle "4.0 通知投递" as F4 #FFF8E7
+rectangle "5.0 隐私审计" as F5 #FFF8E7
+
+F1 -down-> F2 : 试算
+F1 -down-> F3 : 待支付订单
+F3 -down-> F4 : 成功事件
+F3 -down-> F5 : 支付审计
+
+legend left
+  |= 加工 |= 数据存储 |
+  | 1.0 | 读写 D1 订单库 |
+  | 2.0 | 读写 D3 优惠规则 |
+  | 3.0 | 写 D2 流水；更新 D1 |
+  | 4.0 | 读写 D4 通知记录 |
+  | 5.0 | 写 D5 审计日志 |
+  |= 外部 |= 连接 |
+  | 客户 | 1.0 / 3.0 |
+  | 管理员 | 1.0 / 2.0 / 4.0 / 5.0 |
+  | 支付渠道 | 与 3.0 双向 |
+  | 通知通道 | 接收 4.0 投递 |
+  | 补充 | 1.0 敏感访问也会进入 5.0 |
+end legend
+@enduml

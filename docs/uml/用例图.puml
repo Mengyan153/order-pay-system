@@ -1,0 +1,56 @@
+@startuml 用例图
+!include plantuml.cfg
+title 隐私合规的多渠道支付与智能通知订单系统 · 用例图
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+
+actor "客户" as Customer
+actor "管理员" as Admin
+actor "支付渠道" as Channel
+
+rectangle "系统边界" {
+  package "客户功能" #E8F4FC {
+    usecase "UC12 注册登录" as UC12
+    usecase "UC01 浏览试算" as UC01
+    usecase "UC02 创建订单" as UC02
+    usecase "UC03 发起支付" as UC03
+    usecase "UC05 查询订单" as UC05
+    usecase "UC06 申请退款" as UC06
+    usecase "UC07 关闭订单" as UC07
+  }
+  package "管理功能" #EEF8EE {
+    usecase "UC08 配置优惠" as UC08
+    usecase "UC09 经营查单" as UC09
+    usecase "UC10 通知重试" as UC10
+    usecase "UC11 隐私审计" as UC11
+  }
+  package "渠道协作" #FFF8E7 {
+    usecase "UC04 支付回调" as UC04
+  }
+}
+
+Customer --> UC12
+Customer --> UC01
+Customer --> UC02
+Customer --> UC03
+Customer --> UC05
+Customer --> UC06
+Customer --> UC07
+
+Admin --> UC08
+Admin --> UC09
+Admin --> UC10
+Admin --> UC11
+
+UC02 ..> UC01 : include
+Channel --> UC03
+Channel --> UC04
+
+legend right
+  |= 项 |= 说明 |
+  | 核心用例 | UC02 / UC03 / UC04 / UC06 / UC10 |
+  | 通知通道 | UC04支付成功、UC06退款成功、UC10重试投递 |
+  | 补充 | 管理员也可执行 UC06 / UC07 |
+end legend
+@enduml

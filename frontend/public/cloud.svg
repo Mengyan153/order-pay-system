@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 108">
+ <defs>
+  <linearGradient id="cbase" x2=".1" y2="1"><stop stop-color="#9fd8ff"/><stop offset="1" stop-color="#1a7fc4"/></linearGradient>
+  <linearGradient id="cwall"><stop stop-color="#4aa8e0"/><stop offset=".47" stop-color="#1a74b0"/><stop offset=".51" stop-color="#125a8a"/><stop offset=".99" stop-color="#5bb4ea"/></linearGradient>
+  <linearGradient id="cface" x1=".15" y1="0" x2=".95" y2=".88"><stop stop-color="#d4f0ff"/><stop offset=".33" stop-color="#7ec6ef"/><stop offset=".74" stop-color="#2a91d0"/><stop offset="1" stop-color="#176ea8"/></linearGradient>
+  <linearGradient id="cedge" x1="0" y1=".3" x2=".9" y2=".8"><stop stop-color="#fff"/><stop offset=".7" stop-color="#b6e4ff"/><stop offset="1" stop-color="#4aa8e0"/></linearGradient>
+  <filter id="cshadow" x="-60%" y="-80%" width="220%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="ctop" d="M19 29Q15 26 21 23L61 5Q67 2 73 5L112 23Q118 26 113 29L73 50Q67 53 60 50Z"/>
+  <g id="clayer"><path fill="url(#cwall)" d="M17.3 26v8q0 3 4 5l39 20q7 3 13 0l39-20q3.5-2 3.5-5v-8Z"/><use href="#ctop" fill="url(#cbase)" stroke="url(#cedge)" stroke-width="1.2"/></g>
+ </defs>
+ <ellipse cx="67" cy="90" rx="36" ry="7" filter="url(#cshadow)" fill="#125a8a" opacity=".34"/>
+ <use href="#clayer" y="36"/><use href="#clayer" y="20"/>
+ <use href="#clayer" y="3"/><use href="#ctop" y="3" fill="url(#cface)" stroke="url(#cedge)" stroke-width="1.4"/>
+ <path d="M48 36c0-8 6-14 14-14 3 0 6 1 8 3 2-5 7-8 13-8 8 0 14 6 14 14 0 1 0 2-.2 3H48.4c-.3-1-.4-2-.4-3z" stroke="#125a8a" opacity=".28" stroke-width="3.2" fill="none"/>
+ <path d="M48 36c0-8 6-14 14-14 3 0 6 1 8 3 2-5 7-8 13-8 8 0 14 6 14 14 0 1 0 2-.2 3H48.4c-.3-1-.4-2-.4-3z" stroke="white" stroke-width="3.2" fill="none"/>
+ <path d="m24 52 35 18M24 68l35 18" stroke="#d4f0ff" stroke-width="1.5" opacity=".55"/>
+</svg>

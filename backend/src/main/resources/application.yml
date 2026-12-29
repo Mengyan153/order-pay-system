@@ -1,0 +1,53 @@
+server:
+  servlet:
+    session:
+      cookie:
+        name: PAYSAFESESSION
+        same-site: strict
+        http-only: true
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,text/javascript,application/javascript,image/svg+xml
+  port: ${SERVER_PORT:8088}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  application:
+    name: order-pay-system
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/order_pay_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6380}
+      database: 0
+      timeout: 3000ms
+  jackson:
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  admin-password: ${ADMIN_PASSWORD:}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5188,http://127.0.0.1:5188}
+
+payment:
+  callback-secret: ${PAYMENT_CALLBACK_SECRET:${random.uuid}}
+  mock-enabled: ${PAYMENT_MOCK_ENABLED:true}
+  redis-lock: true
+  # 下单后的支付窗口；超时自动关闭待支付 / 支付中订单
+  pay-window-minutes: ${PAYMENT_PAY_WINDOW_MINUTES:30}
+  # 发起支付后，模拟渠道异步回告成功的延迟；设为 -1 关闭自动结算（测试用）
+  # 演示时可手动点「模拟第三方回调」；延迟留足操作窗口
+  auto-settle-delay-ms: ${PAYMENT_AUTO_SETTLE_DELAY_MS:8000}
+  # 申请退款后，模拟渠道确认到账的延迟
+  refund-settle-delay-ms: ${PAYMENT_REFUND_SETTLE_DELAY_MS:2000}

@@ -1,0 +1,22 @@
+@startuml 数据流图-0层
+!include plantuml.cfg
+title 数据流图（0 层）
+skinparam shadowing false
+top to bottom direction
+
+rectangle "外部实体：客户 / 管理员" as E #E8F4FC
+rectangle "加工过程：1.0订单 2.0优惠 3.0支付 4.0通知 5.0审计" as P #FFF8E7
+rectangle "数据存储：D1订单 D2流水 D3优惠 D4通知 D5审计" as S #EEF8EE
+rectangle "外部通道：支付渠道 / 通知通道" as C #F5F0FA
+
+E -down-> P : 请求/配置/查询
+P -down-> S : 读写业务数据
+P -down-> C : 支付回调/消息投递
+
+legend right
+  内部主链路见「数据流图-0层-明细」
+  1.0 与 2.0 试算
+  1.0 到 3.0 到 4.0
+  1.0/3.0 到 5.0 审计
+end legend
+@enduml

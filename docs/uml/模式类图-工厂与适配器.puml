@@ -1,0 +1,43 @@
+@startuml 模式类图-工厂与适配器
+!include plantuml.cfg
+title 模式类图：工厂方法 + 适配器（创建型 + 结构型）
+skinparam classAttributeIconSize 0
+
+class "支付服务\nPaymentService" as PaymentService {
+  +pay(request)
+}
+
+class "支付工厂\nPaymentFactory" as PaymentFactory {
+  -adapterMap: Map
+  +getAdapter(channel): PaymentAdapter
+}
+
+interface "支付适配器\nPaymentAdapter" as PaymentAdapter {
+  +channel(): String
+  +pay(req): PaymentResult
+}
+
+class "微信适配器" as WechatPaymentAdapter
+class "支付宝适配器" as AlipayPaymentAdapter
+class "银行卡适配器" as BankPaymentAdapter
+class "数字人民币适配器" as DigitalRmbPaymentAdapter
+
+class "支付结果 PaymentResult" as PaymentResult {
+  +success: boolean
+  +tradeNo: String
+}
+
+PaymentService --> PaymentFactory : 按渠道取适配器
+PaymentFactory --> PaymentAdapter : 创建/返回
+PaymentAdapter <|.. WechatPaymentAdapter
+PaymentAdapter <|.. AlipayPaymentAdapter
+PaymentAdapter <|.. BankPaymentAdapter
+PaymentAdapter <|.. DigitalRmbPaymentAdapter
+PaymentAdapter ..> PaymentResult
+
+note bottom
+  重构前：订单服务内 if-else 分别拼各渠道报文。
+  重构后：新增渠道只加适配器，由 Spring 收集，订单服务不改。
+  适配器把不一致的外部网关收成统一 pay()。
+end note
+@enduml

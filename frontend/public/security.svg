@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 108">
+ <defs>
+  <linearGradient id="sbase" x2=".1" y2="1"><stop stop-color="#c4b5ff"/><stop offset="1" stop-color="#5b3fd6"/></linearGradient>
+  <linearGradient id="swall"><stop stop-color="#8b78f0"/><stop offset=".47" stop-color="#5540c7"/><stop offset=".51" stop-color="#3d2c9e"/><stop offset=".99" stop-color="#8f7cf5"/></linearGradient>
+  <linearGradient id="sface" x1=".15" y1="0" x2=".95" y2=".88"><stop stop-color="#e6ddff"/><stop offset=".33" stop-color="#b3a3ff"/><stop offset=".74" stop-color="#6d55e0"/><stop offset="1" stop-color="#4a35b8"/></linearGradient>
+  <linearGradient id="sedge" x1="0" y1=".3" x2=".9" y2=".8"><stop stop-color="#fff"/><stop offset=".7" stop-color="#d2c8ff"/><stop offset="1" stop-color="#7a66e8"/></linearGradient>
+  <filter id="sshadow" x="-60%" y="-80%" width="220%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="stop" d="M19 29Q15 26 21 23L61 5Q67 2 73 5L112 23Q118 26 113 29L73 50Q67 53 60 50Z"/>
+  <g id="slayer"><path fill="url(#swall)" d="M17.3 26v8q0 3 4 5l39 20q7 3 13 0l39-20q3.5-2 3.5-5v-8Z"/><use href="#stop" fill="url(#sbase)" stroke="url(#sedge)" stroke-width="1.2"/></g>
+ </defs>
+ <ellipse cx="67" cy="90" rx="36" ry="7" filter="url(#sshadow)" fill="#3d2c9e" opacity=".34"/>
+ <use href="#slayer" y="36"/><use href="#slayer" y="20"/>
+ <use href="#slayer" y="3"/><use href="#stop" y="3" fill="url(#sface)" stroke="url(#sedge)" stroke-width="1.4"/>
+ <path d="M66 18v10m-14 6c0-8 6-12 14-12s14 4 14 12v8H52v-8z" stroke="#3d2c9e" opacity=".28" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+ <path d="M66 18v10m-14 6c0-8 6-12 14-12s14 4 14 12v8H52v-8z" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+ <path d="m24 52 35 18M24 68l35 18" stroke="#e6ddff" stroke-width="1.5" opacity=".55"/>
+</svg>

@@ -1,0 +1,40 @@
+@startuml 顺序图-发起支付
+!include plantuml.cfg
+title 顺序图：UC03 发起支付
+actor 客户
+participant "支付控制器" as PC
+participant "支付服务" as PS
+participant "支付互斥锁" as MX
+participant "订单状态机" as SM
+participant "支付工厂" as PF
+participant "支付适配器" as AD
+participant "支付流水Mapper" as PM
+participant "事件发布器" as EV
+
+客户 -> PC : POST /api/pay\n(渠道/卡号)
+PC -> PS : 发起支付(请求, 归属人)
+
+alt 获取互斥锁失败
+  PS -> MX : 加锁(订单号)
+  MX --> PS : false
+  PS --> PC : 409 支付处理中
+  PC --> 客户
+else 正常支付
+  PS -> MX : 加锁(订单号)
+  MX --> PS : true
+  PS -> SM : pay(订单)\nPENDING→PAYING
+  PS -> PF : 按渠道取适配器
+  PF --> PS : 适配器
+  PS -> AD : 发起渠道支付
+  AD --> PS : 支付结果
+  PS -> PM : 插入 INIT 流水
+  PS -> EV : 发布支付已发起事件
+  PS --> PC : 回执(卡号脱敏)
+  PC --> 客户 : 等待渠道回调
+end
+
+note over MX, AD
+  工厂按渠道选择适配器；
+  互斥锁防止同一订单并发重复支付。
+end note
+@enduml

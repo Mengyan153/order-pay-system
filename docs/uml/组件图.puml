@@ -1,0 +1,21 @@
+@startuml 组件图
+!include plantuml.cfg
+title 组件图：模块依赖与接口
+skinparam shadowing false
+top to bottom direction
+
+rectangle "1 表现层\nVue 客户端 / Vue 管理端" as L1 #E8F4FC
+rectangle "2 接口与横切\nAPI 控制器 / 门户守卫 / 隐私审计切面" as L2 #FFF8E7
+rectangle "3 业务与领域\n订单编排 / 支付工厂与适配器 / 优惠策略\n订单状态机 / 通知观察者与重试" as L3 #EEF8EE
+rectangle "4 数据与基础设施\nH2·MySQL / Redis 互斥锁" as L4 #F0F0F0
+
+L1 -down-> L2 : REST / 会话
+L2 -down-> L3 : 业务调用
+L3 -down-> L4 : 持久化 / 互斥锁
+
+note right of L2
+  横切：守卫鉴权 + AOP 审计
+  支付经工厂适配器
+  成功后事件解耦通知
+end note
+@enduml

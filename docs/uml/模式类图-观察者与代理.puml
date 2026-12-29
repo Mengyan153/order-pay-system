@@ -1,0 +1,58 @@
+@startuml 模式类图-观察者与代理
+!include plantuml.cfg
+title 模式类图：观察者 + 代理（行为型 + 结构型）
+skinparam classAttributeIconSize 0
+
+class "支付服务" as PaymentService {
+  +handleCallback()
+}
+
+class "订单服务" as OrderService {
+  +refund()
+  +confirmRefund()
+}
+
+class "事件发布器" as ApplicationEventPublisher {
+  +publishEvent(event)
+}
+
+class "支付成功事件" as PaymentSuccessEvent
+class "退款成功事件" as RefundSuccessEvent
+class "退款申请事件" as RefundRequestedEvent
+
+class "通知监听器" as NotifyListeners {
+  +onPaymentSuccess()
+  +onRefundSuccess()
+}
+
+class "订单生命周期服务" as OrderLifecycleService {
+  +onPaymentInitiated()
+  +onRefundRequested()
+}
+
+class "支付控制器" as PayController
+class "隐私审计注解" as PrivacyAudit {
+  +value: String
+}
+class "隐私审计切面" as PrivacyAuditAspect {
+  +around(point): Object
+}
+class "审计日志Mapper" as AuditLogMapper
+
+PaymentService --> ApplicationEventPublisher
+OrderService --> ApplicationEventPublisher
+ApplicationEventPublisher ..> PaymentSuccessEvent
+ApplicationEventPublisher ..> RefundSuccessEvent
+NotifyListeners ..> PaymentSuccessEvent : 事务提交后订阅
+NotifyListeners ..> RefundSuccessEvent
+OrderLifecycleService ..> RefundRequestedEvent
+
+PayController ..> PrivacyAudit
+PrivacyAuditAspect ..> PayController : @Around 代理
+PrivacyAuditAspect --> AuditLogMapper : 成功/失败都记审计
+
+note bottom
+  观察者：支付/退款成功后发事件，通知在事务提交后异步发出。
+  代理：隐私切面包住标注接口，业务方法不手写审计。
+end note
+@enduml

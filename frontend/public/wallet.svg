@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" fill="none">
+ <defs>
+  <linearGradient id="back" x1=".1" y1="0" x2=".95" y2="1"><stop stop-color="#ddeaff"/><stop offset=".35" stop-color="#979eff"/><stop offset=".78" stop-color="#7771fa"/><stop offset="1" stop-color="#545dff"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="white"/><stop offset=".37" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#c1dfff" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="face" x1=".13" y1="0" x2=".93" y2="1"><stop stop-color="#e4faff"/><stop offset=".28" stop-color="#94dcff"/><stop offset=".63" stop-color="#62afef"/><stop offset="1" stop-color="#547aff"/></linearGradient>
+  <linearGradient id="chip" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#fffdeb"/><stop offset=".5" stop-color="#ffe8a5"/><stop offset="1" stop-color="#ffc147"/></linearGradient>
+  <linearGradient id="side" x1="0" y1=".5" x2="0" y2="1"><stop stop-color="#ffdc6a"/><stop offset=".55" stop-color="#f8a112"/><stop offset="1" stop-color="#d77813"/></linearGradient>
+  <linearGradient id="coin" x1=".12" y1="0" x2=".9" y2=".97"><stop stop-color="#fffeb8"/><stop offset=".31" stop-color="#ffe671"/><stop offset=".8" stop-color="#ffb632"/><stop offset="1" stop-color="#ff9518"/></linearGradient>
+  <linearGradient id="gloss"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".36"/></linearGradient>
+  <filter id="blur" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <clipPath id="card"><rect width="126" height="82" rx="12"/></clipPath>
+ </defs>
+ <ellipse cx="113" cy="147" rx="65" ry="15" filter="url(#blur)" fill="#182bbf" opacity=".54"/>
+ <g transform="translate(46 20) matrix(.94 .15 -.14 .98 0 0)">
+  <rect x="3" y="3" width="126" height="82" rx="12" fill="#5842df"/>
+  <rect width="126" height="82" rx="12" fill="url(#back)" stroke="url(#edge)" stroke-width="1.6"/>
+  <path d="M1 17h124v15H1z" fill="#6957f2" opacity=".65"/>
+ </g>
+ <g transform="translate(42 70) matrix(.998 -.293 .243 .97 0 0)">
+  <rect y="6" width="126" height="82" rx="12" fill="#1541c9" filter="url(#blur)" opacity=".6"/>
+  <rect x="1.6" y="4" width="126" height="82" rx="12" fill="#5e81ff" stroke="#90bdff" stroke-width="1"/>
+  <rect width="126" height="82" rx="12" fill="url(#face)"/>
+  <g clip-path="url(#card)">
+   <path d="M-5 78Q38 50 62 53Q110 61 133 5V93H-5Z" fill="#404cff" opacity=".18"/>
+   <path d="M-10 34Q61 105 130 23V98H-10Z" fill="#3854f8" opacity=".18"/>
+   <path d="M23 90 76-5h40L62 89ZM2 78 45-6h10L8 92Z" fill="url(#gloss)" opacity=".8"/>
+  </g>
+  <rect width="126" height="82" rx="12" stroke="url(#edge)" stroke-width="2"/>
+  <g transform="translate(14 18)">
+   <rect width="23" height="17" rx="3.5" fill="url(#chip)" stroke="#fffae5" stroke-width="1.1"/>
+   <path d="M0 5h6.5l4-5M0 11h6l4.5 6M23 5h-6l-4-5m10 11h-6l-4 6M6.5 5v6M17 5v6" stroke="#e09323" stroke-width=".8" opacity=".75"/>
+  </g>
+  <path d="M99 18q3 4 0 8m5-10q4 6 0 12m5-14q6 8 0 16" stroke="#fff" opacity=".94" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 52h15m9 0h15m9 0h15m9 0h15" stroke="#f1fbff" stroke-width="5" stroke-linecap="round" opacity=".96"/>
+  <path d="M16 66h34" stroke="#cbf0ff" stroke-width="3.6" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(163 125) rotate(24)">
+  <ellipse rx="25" ry="28" cy="4" cx="4" opacity=".38" fill="#1e3ba4" filter="url(#blur)"/>
+  <ellipse rx="25" ry="28" cx="4" cy="2" fill="url(#side)" stroke="#ffcb44" stroke-width="1"/>
+  <ellipse rx="25" ry="28" fill="url(#coin)" stroke="#fff2b0" stroke-width="1.5"/>
+  <ellipse rx="19.8" ry="22.8" fill="url(#coin)" stroke="#ed941f" stroke-opacity=".66" stroke-width="2"/>
+  <path d="M-9-10 0 1l9-11M0 1v12M-8 1H8M-8 6.5H8" stroke="#df7914" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/>
+  <path d="M-10-11-1 0l9-11M-1 0v12M-9 0H7M-9 5.5H7" stroke="#fff9cd" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+ </g>
+ <path d="M181 13q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11ZM20 82q.5 6 6 7-5.5 1-6 7-.5-6-6-7 5.5-1 6-7Z" fill="#ecfaff"/>
+ <circle cx="29" cy="43" r="3" fill="#7bd6ff"/><circle cx="206" cy="99" r="2" fill="#fff" opacity=".7"/>
+</svg>

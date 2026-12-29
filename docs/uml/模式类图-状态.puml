@@ -1,0 +1,47 @@
+@startuml 模式类图-状态
+!include plantuml.cfg
+title 模式类图：状态（行为型，订单迁移）
+skinparam classAttributeIconSize 0
+
+class "订单 Order" as Order {
+  -status: String
+}
+
+class "订单状态机\nOrderStateMachine" as OrderStateMachine {
+  -stateMap: Map
+  +pay(order)
+  +paySuccess(order)
+  +refund(order)
+  +confirmRefund(order)
+  +close(order)
+}
+
+interface "订单状态 OrderState" as OrderState {
+  +status(): String
+  +pay(order)
+  +paySuccess(order)
+  +refund(order)
+  +close(order)
+}
+
+class "待支付状态" as PendingState
+class "支付中状态" as PayingState
+class "已支付状态" as PaidState
+class "退款中状态" as RefundingState
+class "已退款状态" as RefundedState
+class "已关闭状态" as ClosedState
+
+OrderStateMachine --> OrderState : 按当前状态委托
+OrderState <|.. PendingState
+OrderState <|.. PayingState
+OrderState <|.. PaidState
+OrderState <|.. RefundingState
+OrderState <|.. RefundedState
+OrderState <|.. ClosedState
+OrderStateMachine ..> Order
+
+note bottom
+  重构前：支付、退款、关单里散落状态字符串判断，易漏非法跳转。
+  重构后：每种状态自己决定允许的动作，非法迁移直接拒绝。
+end note
+@enduml

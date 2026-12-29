@@ -1,0 +1,49 @@
+@startuml 包图
+!include plantuml.cfg
+title 包图：顶层模块划分（分层 + MVC）
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+package "前端 Vue3 表现层" #E8F4FC {
+  [客户门户] as FE_C
+  [管理门户] as FE_A
+}
+
+package "后端 com.privacy.orderpay" {
+  package "controller 接口层" #FFF8E7 {
+    [控制器组] as CTRL
+  }
+  package "service 业务编排" #EEF8EE {
+    [业务服务组] as SVC
+  }
+  package "domain 领域模型" #F5F0FA {
+    [payment]
+    [promo]
+    [state]
+    [notify]
+  }
+  package "基础设施" #F0F0F0 {
+    [mapper]
+    [entity]
+    [aop审计]
+    [config守卫]
+    [common]
+  }
+}
+
+FE_C -down-> CTRL : HTTP/JSON
+FE_A -down-> CTRL
+CTRL -down-> SVC
+SVC -down-> payment
+SVC -down-> mapper
+aop审计 ..> CTRL : 切面织入
+config守卫 ..> CTRL : 会话守卫
+mapper -down-> entity
+
+note right of payment
+  领域按支付/优惠/状态/通知切分，
+  降低业务编排对算法与渠道的耦合。
+end note
+@enduml

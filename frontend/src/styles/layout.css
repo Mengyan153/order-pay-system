@@ -1,0 +1,97 @@
+.shell { --sidebar: 248px; --bar: 72px; --gutter: clamp(24px, 2.8vw, 52px); min-height: 100dvh }
+.shell.compact { --sidebar: 78px }
+.skip { position: fixed; top: -60px; z-index: 20; background: white; padding: 8px }
+.skip:focus { top: 4px }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 15; width: var(--sidebar); background: white;
+  border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow-y: auto;
+}
+.logo-row { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); padding: 0 27px }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0; font-weight: 700; color: #132449 }
+.wordmark { display: block; max-width: 11em; font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: 0 }
+.logo img { width: 35px; height: auto }
+.sidebar nav { padding: 32px 16px 18px }
+.sidebar nav section + section { margin-top: 37px }
+.sidebar nav h2 { font-size: 12px; color: #8591a7; margin: 0 0 12px 17px; font-weight: 500; letter-spacing: .5px }
+.sidebar nav a, .help-link {
+  display: flex; align-items: center; gap: 14px; padding: 0 17px; border-radius: 10px; min-height: 47px;
+  color: #52607a; margin-top: 6px; font-size: 15px; font-weight: 500;
+}
+.sidebar nav a:hover, .help-link:hover { background: #f5f7fb; color: var(--text) }
+.sidebar nav a.router-link-active { background: #eaf0ff; color: var(--primary); font-weight: 650 }
+.sidebar nav a.router-link-active svg { stroke-width: 2.15 }
+.sidebar-bottom { margin-top: auto; padding: 18px 16px 20px }
+.privacy-tile {
+  background: linear-gradient(132deg, #f3f8ff, #e8f0ff); border-radius: 14px;
+  position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; padding: 14px 0 18px; margin: 0 2px 20px;
+}
+.privacy-tile::before, .privacy-tile::after {
+  content: ''; width: 200px; height: 85px; border: 1px solid #fff9; border-radius: 50%;
+  position: absolute; transform: rotate(-24deg); top: 9px; left: 18px;
+}
+.privacy-tile::after { top: -41px; left: -52px; transform: rotate(20deg); background: #fff3 }
+.privacy-tile > * { position: relative; z-index: 1 }
+.privacy-tile img { transition: transform .24s }
+.privacy-tile:hover img { transform: translateY(-4px) }
+.privacy-tile strong { color: #264691; font-size: 14px }
+.privacy-tile span { color: #667ca5; font-size: 12px }
+.help-link { width: 100%; font-size: 14px }
+.help-link svg:last-child { margin-left: auto; color: #95a0b6 }
+.workspace { margin-left: var(--sidebar) }
+.topbar {
+  height: var(--bar); display: flex; align-items: center; background: white; border-bottom: 1px solid var(--line);
+  padding: 0 var(--gutter); gap: 18px;
+}
+.topbar .panel-toggle { margin-left: -7px }
+.crumb { display: flex; align-items: center; gap: 11px; color: var(--muted) }
+.crumb svg { color: #aab4c5 }
+.crumb b { font-weight: 550; color: #283650 }
+.environment { margin-left: auto; display: flex; align-items: center; gap: 9px; color: var(--secondary); font-size: 13px }
+.environment i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #19be89; box-shadow: 0 0 0 4px #e6faf4 }
+.profile { position: relative; padding-left: 22px; display: flex; align-items: center }
+.profile::before { content: ''; position: absolute; left: 0; width: 1px; height: 23px; background: var(--line) }
+.profile > button { display: flex; align-items: center; gap: 10px; color: #37445d; font-weight: 550 }
+.profile > button > svg { color: var(--muted) }
+.avatar { color: #678cf5; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg,#d9ebff,#cbd9ff) }
+.topbar .user-menu { top: calc(100% + 10px); right: 0; width: 192px; z-index: 9 }
+.user-menu > * { display: block; border-radius: 6px; padding: 9px 12px; text-align: left; width: 100% }
+.user-menu a:hover, .user-menu button:hover { background: var(--tint); color: var(--primary) }
+#content { max-width: 1470px; margin: auto; padding: 28px var(--gutter) 42px }
+.compact :is(.logo span, nav a span, nav h2, .privacy-tile, .help-link span, .help-link svg:last-child) { display: none }
+.compact :is(.logo-row, .sidebar nav a, .help-link) { padding: 0; justify-content: center }
+.compact .sidebar nav { padding-top: 19px }
+.compact .sidebar nav section + section { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px }
+@media (max-height: 790px) {
+  .privacy-tile { padding: 10px 0; margin-bottom: 8px }
+  .privacy-tile img { width: 48px; height: 48px }
+  .sidebar nav { padding-top: 17px }
+  .sidebar nav section + section { margin-top: 24px }
+  .sidebar nav a { min-height: 42px }
+}
+@media (max-height: 680px) { .privacy-tile { display: none } }
+@media (max-width: 1180px) {
+  .shell { --sidebar: 220px; --gutter: 22px; --bar: 64px }
+  .sidebar .wordmark { font-size: 12px }
+  .sidebar nav, .sidebar-bottom { padding-inline: 12px }
+  .logo-row { padding-inline: 20px }
+}
+@media (max-width: 860px) {
+  .shell { --sidebar: 226px; --gutter: 18px }
+  .scrim { position: fixed; inset: 0; background: #13213a55; z-index: 14 }
+  .sidebar { transform: translateX(-100%); transition: transform .18s ease-out }
+  .expanded .sidebar { transform: translateX(0) }
+  .workspace { margin: 0 }
+  .topbar { gap: 12px }
+  #content { padding-top: 20px }
+}
+@media (max-width: 640px) {
+  .shell { --gutter: 14px; --bar: 58px }
+  .topbar { gap: 8px }
+  .crumb b, .crumb svg, .profile button span:nth-child(2), .profile > button > svg { display: none }
+  .profile { padding-left: 12px }
+  .avatar svg { width: 30px; height: 30px }
+  .crumb span { color: var(--text); font-weight: 600 }
+  .environment { font-size: 12px }
+  #content { padding-top: 17px }
+}

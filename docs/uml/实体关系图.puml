@@ -1,0 +1,86 @@
+@startuml 实体关系图
+!include plantuml.cfg
+title 实体关系图（概念层）
+hide circle
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 60
+top to bottom direction
+
+entity "用户" as U {
+  * 编号 <<PK>>
+  --
+  * 手机号 <<UK>>
+  * 密码摘要
+  昵称
+  创建时间
+}
+
+entity "优惠规则" as R {
+  * 编号 <<PK>>
+  --
+  * 规则名
+  * 类型
+  门槛
+  * 优惠值
+  * 启用
+}
+
+entity "订单" as O {
+  * 编号 <<PK>>
+  --
+  * 订单号 <<UK>>
+  归属哈希
+  * 用户手机
+  * 商品名
+  * 原价 / 应付
+  优惠规则ID <<FK>>
+  优惠快照
+  * 状态
+  过期/创建/更新时间
+}
+
+entity "支付流水" as P {
+  * 编号 <<PK>>
+  --
+  * 交易号 <<UK>>
+  * 订单号 <<FK>>
+  * 渠道
+  银行卡号
+  * 支付状态
+  回调/创建时间
+}
+
+entity "通知日志" as N {
+  * 编号 <<PK>>
+  --
+  * 订单号 <<FK>>
+  * 通道
+  * 内容
+  * 状态
+  * 重试次数
+  更新时间
+}
+
+entity "审计日志" as A {
+  * 编号 <<PK>>
+  --
+  * 操作人
+  * 接口路径
+  客户端IP
+  * 结果
+  详情
+  创建时间
+}
+
+U ||--o{ O : "1:N 下单"
+R ||--o{ O : "1:N 优惠"
+O ||--o{ P : "1:N 流水"
+O ||--o{ N : "1:N 通知"
+O .. A : "敏感操作审计"
+
+note bottom of O
+  归属哈希用于客户数据隔离；
+  优惠快照保留下单时名称。
+end note
+@enduml

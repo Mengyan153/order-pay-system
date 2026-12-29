@@ -1,0 +1,24 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAFF+h6SjaM2Hec=",
+  "name": "隐私合规的多渠道支付与智能通知订单系统",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAFF+qBWK6M3Z8Y=",
+      "_parent": { "$ref": "AAAAAAFF+h6SjaM2Hec=" },
+      "name": "请执行菜单：工具 → PaySafe 大作业 UML → 生成全部 UML 图",
+      "ownedElements": [
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAFF+qBtyKM79qY=",
+          "_parent": { "$ref": "AAAAAAFF+qBWK6M3Z8Y=" },
+          "name": "说明",
+          "defaultDiagram": true
+        }
+      ]
+    }
+  ],
+  "author": "软件设计与体系结构课程大作业",
+  "documentVersion": 1
+}

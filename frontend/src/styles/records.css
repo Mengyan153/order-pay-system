@@ -1,0 +1,55 @@
+.records { overflow: hidden }
+.records .table-scroll { overflow-x: auto; scrollbar-width: thin }
+table { width: 100%; border-spacing: 0; text-align: left; white-space: nowrap; font-size: 14px; color: #34425d }
+td, th { padding: 14px 16px; vertical-align: middle; text-align: left }
+th { background: #f7f9fc; font-weight: 500; color: #68758c; font-size: 13px; padding-block: 12px }
+td { border-bottom: 1px solid #eef1f6; height: 58px }
+td:first-child, th:first-child { padding-left: var(--space) }
+td:last-child, th:last-child { padding-right: var(--space) }
+td.end, th.end { text-align: right }
+tbody tr:last-child td { border-bottom: none }
+tbody tr:hover { background: #fafbff }
+td.wrap { white-space: normal; min-width: 170px; overflow-wrap: anywhere }
+td .num { color: #17233c; font-size: 15px; font-weight: 600 }
+td time { color: #657189; font-size: 13px }
+td .crop { display: block; max-width: 182px; text-overflow: ellipsis; overflow: hidden }
+.copy-value { display: inline-flex; align-items: center; gap: 6px; color: #33435f; font-size: 13px; letter-spacing: .12px; overflow-wrap: anywhere }
+.copy { width: 22px; height: 22px; border-radius: 4px; color: #8c98ab; flex-shrink: 0; display: grid; place-items: center }
+.copy:hover { background: #edf2ff; color: var(--primary) }
+.pill {
+  --bg: #eff2f7; --ink: #69758b;
+  display: inline-flex; align-items: center; gap: 6px; background: var(--bg); color: var(--ink);
+  font-size: 12px; font-weight: 550; line-height: 1.5; border-radius: 20px; padding: 4px 10px; white-space: nowrap;
+}
+.pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+.pill.blue { --bg: #edf3ff; --ink: #3561f3 }
+.pill.amber { --bg: #fff5e5; --ink: #bb6900 }
+.pill.green { --bg: #e6f9f1; --ink: #07875d }
+.pill.purple { --bg: #f3eeff; --ink: #7d4ed5 }
+.pill.red { --bg: #ffedf0; --ink: #d32b4c }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px var(--space) }
+.filters .field { width: min(330px, 50%); gap: 9px; min-height: 40px }
+.filters .field input { padding: 7px 0 }
+.filters .select { min-height: 40px; width: 134px; font-size: 14px; cursor: pointer }
+.filters .reset { margin-left: auto }
+.filters .icon-btn { width: 24px; height: 26px }
+.pagination { border-top: 1px solid var(--line); display: flex; align-items: center; padding: 14px var(--space); gap: 12px; color: var(--muted); font-size: 13px }
+.pagination span:first-child { margin-right: auto }
+.pagination .icon-btn { border: 1px solid var(--line); width: 32px; height: 32px }
+@media (max-width: 1180px) {
+  td, th { padding: 12px 10px }
+  td { font-size: 13px }
+}
+@media (max-width: 740px) {
+  .filters { padding: 14px var(--space); gap: 9px }
+  .filters .field { width: 100% }
+  .records table, .records tbody { display: block; white-space: normal }
+  .records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .records tr { display: grid; padding: 12px var(--space); border-top: 1px solid var(--line); gap: 7px }
+  .records td { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 0; height: auto; border: 0; overflow-wrap: anywhere; min-width: 0; text-align: right; min-height: 22px }
+  .records td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 12px; flex-shrink: 0 }
+  .records .copy-value { font-size: 12px }
+  .records td .crop { max-width: none }
+  td.end:not([data-label]) { justify-content: flex-end }
+  .pagination { gap: 9px }
+}

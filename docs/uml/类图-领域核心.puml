@@ -1,0 +1,72 @@
+@startuml 类图-领域核心
+!include plantuml.cfg
+title 类图：领域核心设计
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 55
+skinparam ranksep 50
+top to bottom direction
+
+package "状态模式" #FFF8E7 {
+  class "订单状态机" as SM {
+    +pay()
+    +paySuccess()
+    +refund()
+    +close()
+  }
+  interface "订单状态" as OS
+  class "订单" as Order {
+    -orderNo
+    -status
+    -payAmount
+  }
+  SM --> OS : 委托
+  SM ..> Order
+  note bottom of OS
+    实现：待支付 / 支付中 / 已支付
+    / 退款中 / 已退款 / 已关闭
+  end note
+}
+
+package "工厂 + 适配器" #E8F4FC {
+  class "支付工厂" as PF {
+    +getAdapter()
+  }
+  interface "支付适配器" as PA {
+    +pay()
+  }
+  class "支付结果" as PR
+  PF --> PA
+  PA ..> PR
+  note bottom of PA
+    实现：微信 / 支付宝 / 银行卡 / 数币
+  end note
+}
+
+package "策略模式" #EEF8EE {
+  class "优惠引擎" as PE
+  interface "优惠策略" as PS
+  PE --> PS
+  note bottom of PS
+    实现：满减 / 折扣
+  end note
+}
+
+package "观察者 + 代理" #F5F0FA {
+  class "通知监听器" as NL
+  class "支付成功事件" as E1
+  class "退款成功事件" as E2
+  class "隐私审计切面" as AUD
+  NL ..> E1
+  NL ..> E2
+  note bottom of AUD
+    AOP 代理织入控制器
+  end note
+}
+
+note as N1
+  创建型：工厂
+  结构型：适配器 / 代理
+  行为型：状态 / 策略 / 观察者
+end note
+@enduml

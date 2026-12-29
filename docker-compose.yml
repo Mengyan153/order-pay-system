@@ -1,0 +1,8 @@
+# 仅基础设施：Redis（应用与 MySQL 仍在本机运行）
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: order-pay-redis
+    ports:
+      - "6380:6379"
+    restart: unless-stopped

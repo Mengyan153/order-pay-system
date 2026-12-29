@@ -1,0 +1,31 @@
+@startuml 顺序图-创建订单
+!include plantuml.cfg
+title 顺序图：UC02 创建订单
+actor 客户
+participant "Vue 客户端" as FE
+participant "订单控制器" as OC
+participant "订单服务" as OS
+participant "优惠引擎" as PE
+participant "订单Mapper" as OM
+database "订单库" as DB
+
+客户 -> FE : 选择商品/优惠并提交
+FE -> OC : POST /api/orders
+OC -> OS : 创建订单(请求, 归属人)
+OS -> PE : 重新计价
+PE --> OS : 应付金额
+OS -> OS : 校验客户端金额
+alt 金额不一致
+  OS --> OC : 拒绝（金额过时）
+  OC --> FE
+  FE --> 客户
+else 金额一致
+  OS -> OM : 插入订单 PENDING
+  OM -> DB : INSERT
+  DB --> OM
+  OM --> OS
+  OS --> OC : 订单回执
+  OC --> FE : 统一响应
+  FE --> 客户 : 跳转收银台
+end
+@enduml

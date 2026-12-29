@@ -1,0 +1,28 @@
+@startuml 协作图-支付回调成功
+!include plantuml.cfg
+title 协作图：支付回调成功（与顺序图同一场景）
+skinparam shadowing false
+
+start
+:1. 支付渠道 -> 通知控制器\nPOST 回调;
+:2. 通知控制器 -> 支付服务\nhandleCallback;
+:3. 支付服务内部\n校验密钥 / 流水 / 幂等;
+:4. 支付服务 -> 订单状态机\nPAYING -> PAID;
+:5. 支付服务 -> 支付流水Mapper\n流水 SUCCESS;
+:6. Mapper -> 数据库 UPDATE;
+:7. 支付服务 -> 事件发布器\n发布成功事件;
+:8. 事件发布器 -> 通知监听器\n事务提交后异步;
+:9. 通知监听器 -> 通知通道\n站内信 / 邮件 / 短信;
+:10. 支付服务 -> 通知控制器：OK;
+:11. 通知控制器 -> 支付渠道：HTTP 200;
+stop
+
+legend right
+  |= 对象 |= 职责 |
+  | 通知控制器 | 接收渠道回调 |
+  | 支付服务 | 校验、改状态、发事件 |
+  | 订单状态机 | 状态迁移 |
+  | 支付流水Mapper | 持久化流水 |
+  | 事件发布器/监听器 | 异步通知 |
+end legend
+@enduml

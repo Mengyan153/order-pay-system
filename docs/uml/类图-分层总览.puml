@@ -1,0 +1,23 @@
+@startuml 类图-分层总览
+!include plantuml.cfg
+title 类图：分层总览（职责与依赖方向）
+skinparam shadowing false
+top to bottom direction
+
+rectangle "表现层：客户视图 / 管理视图" as L1 #E8F4FC
+rectangle "接口层：控制器组 + 门户守卫 / 隐私审计切面" as L2 #FFF8E7
+rectangle "业务编排层：订单服务 / 支付服务 / 其他业务服务" as L3 #EEF8EE
+rectangle "领域层：支付工厂 / 优惠引擎 / 状态机 / 通知监听" as L4 #F5F0FA
+rectangle "数据层：Mapper 与实体" as L5 #F0F0F0
+
+L1 -down-> L2
+L2 -down-> L3
+L3 -down-> L4
+L4 -down-> L5
+
+legend right
+  依赖只允许向下：
+  表现 → 接口 → 业务 → 领域 → 数据
+  （业务也可直接访问数据层）
+end legend
+@enduml

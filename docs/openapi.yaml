@@ -1,0 +1,456 @@
+openapi: 3.0.3
+info:
+  title: 隐私合规的多渠道支付与智能通知订单系统
+  version: 2.0.0
+  description: 客户凭据必须随机生成并妥善保存。管理员先登录再同时发送会话 Cookie 与 X-Portal 请求头。未授权管理请求返回 HTTP 401。业务结果以 code 为准。分页接口的 data 包含 records、total、page 和 size。
+servers:
+  - url: http://127.0.0.1:8088
+    description: 本地 MySQL 模式
+  - url: http://127.0.0.1:8097
+    description: 一体化演示包
+  - url: http://127.0.0.1:8089
+    description: 开发演示后端
+paths:
+  /session:
+    get:
+      summary: 查询管理会话和演示登录选项
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /session/login:
+    post:
+      summary: 管理员密码登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /session/logout:
+    post:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      summary: 销毁管理会话
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/dashboard:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      summary: 全量状态、按创建日期的趋势、失败通知数和最新五笔订单
+      parameters:
+        - { in: query, name: days, schema: { type: integer, enum: [7, 30], default: 7 } }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/catalog:
+    get:
+      tags: [order]
+      summary: 获取商品与按应付金额升序排列的优惠方案
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/quote:
+    post:
+      tags: [order]
+      summary: 试算自定义金额
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Quote' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/create:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 通过目录或自定义商品创建订单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrder' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/pay:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 发起支付并返回流水号，订单进入 PAYING
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PayOrder' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/pay/v1:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 支付并同步通知
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PayOrder' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/pay/v2:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 支付并在提交后异步通知
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PayOrder' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/pay/v1/bench:
+    post:
+      tags: [order]
+      summary: 自动建单并运行 V1 支付
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/pay/v2/bench:
+    post:
+      tags: [order]
+      summary: 自动建单并运行 V2 支付
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/channels:
+    get:
+      tags: [order]
+      summary: 已注册支付渠道
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/list:
+    get:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 最近订单，返回脱敏数组
+      parameters:
+        - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 100 } }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/page:
+    get:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 分页查询订单号和商品名称
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Status'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/summary:
+    get:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 按状态汇总可见订单的笔数和金额
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/detail/{orderNo}:
+    get:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 查询脱敏订单及最新流水、支付渠道和回调时间
+      parameters:
+        - $ref: '#/components/parameters/OrderNo'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/refund/{orderNo}:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 已支付订单全额退款
+      parameters:
+        - $ref: '#/components/parameters/OrderNo'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /order/close/{orderNo}:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [order]
+      summary: 关闭待支付或支付中的订单
+      parameters:
+        - $ref: '#/components/parameters/OrderNo'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /pay/callback:
+    post:
+      tags: [pay]
+      summary: 校验模拟回调凭据和原流水
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SignedCallback' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /pay/callback/mock-success:
+    post:
+      security:
+        - CustomerKey: []
+        - AdminSession: []
+          AdminPortal: []
+      tags: [pay]
+      summary: 模拟支付成功，复用原始流水与渠道
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Callback' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /pay/records:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [pay]
+      summary: 最近 100 笔脱敏交易流水
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /pay/page:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [pay]
+      summary: 按订单号、流水号和流水状态分页
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Status'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /pay/secret-hint:
+    get:
+      tags: [pay]
+      summary: 获取回调字段说明，不返回凭据
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /promo/list:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [promo]
+      summary: 查询所有优惠规则
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /promo/enabled:
+    get:
+      tags: [promo]
+      summary: 查询已启用的优惠规则
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /promo/toggle/{id}:
+    post:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [promo]
+      summary: 开关优惠规则
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Toggle' }
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /notify/page:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [notify]
+      summary: 按订单号、内容和发送状态分页
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Status'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /notify/logs:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [notify]
+      summary: 最近 100 条通知
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /notify/mock-fail:
+    post:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [notify]
+      summary: 模拟一条发送失败记录
+      parameters:
+        - $ref: '#/components/parameters/NotificationOrder'
+        - $ref: '#/components/parameters/Channel'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /notify/retry-failed:
+    post:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [notify]
+      summary: 批量重试最早的 50 条可重试通知
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /notify/retry/{id}:
+    post:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [notify]
+      summary: 手动重试一条失败通知
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /audit/page:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [audit]
+      summary: 按操作人、操作详情、接口和结果分页
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Keyword'
+        - $ref: '#/components/parameters/Status'
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+  /audit/logs:
+    get:
+      security:
+        - AdminSession: []
+          AdminPortal: []
+      tags: [audit]
+      summary: 最近 100 条审计日志
+      responses:
+        '200': { $ref: '#/components/responses/Result' }
+components:
+  securitySchemes:
+    CustomerKey:
+      type: apiKey
+      name: X-Client-Key
+      in: header
+      description: 由 32 字节安全随机数生成的 64 位小写十六进制字符串
+    AdminSession: { type: apiKey, name: PAYSAFESESSION, in: cookie }
+    AdminPortal: { type: apiKey, name: X-Portal, in: header, description: 固定值 admin }
+  parameters:
+    OrderNo: { in: path, name: orderNo, required: true, schema: { type: string } }
+    Id: { in: path, name: id, required: true, schema: { type: integer, format: int64 } }
+    Page: { in: query, name: page, schema: { type: integer, minimum: 1, default: 1 } }
+    Size: { in: query, name: size, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+    Keyword: { in: query, name: q, schema: { type: string, maxLength: 64 } }
+    Status: { in: query, name: status, schema: { type: string, maxLength: 32 } }
+    NotificationOrder: { in: query, name: orderNo, required: true, schema: { type: string, example: DEMO-ORDER } }
+    Channel: { in: query, name: channel, schema: { type: string, default: SMS, enum: [INBOX, EMAIL, SMS] } }
+  responses:
+    Result:
+      description: code 为 0 表示成功，失败时 message 说明原因
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, message, data]
+            properties:
+              code: { type: integer, example: 0 }
+              message: { type: string, example: success }
+              data: { description: 返回对象、数组或空值, nullable: true }
+  schemas:
+    Quote:
+      type: object
+      required: [originalAmount]
+      properties:
+        originalAmount: { type: number, minimum: 0.01, example: 199 }
+        promoRuleId: { type: integer, nullable: true, example: 4 }
+    CreateOrder:
+      type: object
+      required: [userPhone]
+      description: 目录模式传 productKey，服务端确定商品和价格。自定义模式省略 productKey 并同时提供 productName 和 originalAmount。
+      properties:
+        userPhone: { type: string, pattern: '^1[3-9][0-9]{9}$', example: '13800138000' }
+        productKey: { type: string, enum: [course, book, vip], example: course }
+        promoRuleId: { type: integer, nullable: true, example: 4 }
+        expectedPayAmount: { type: number, example: 169.15 }
+        productName: { type: string, maxLength: 128 }
+        originalAmount: { type: number, minimum: 0.01 }
+    PayOrder:
+      type: object
+      required: [orderNo, channel]
+      properties:
+        orderNo: { type: string }
+        channel: { type: string, enum: [WECHAT, ALIPAY, BANK, DCEP] }
+        bankCardNo: { type: string, description: 仅银行卡渠道必填, pattern: '^[0-9]{16,19}$', nullable: true }
+    Callback:
+      type: object
+      required: [orderNo, tradeNo, channel]
+      properties:
+        orderNo: { type: string }
+        tradeNo: { type: string, description: 发起支付返回的原始 tradeNo }
+        channel: { type: string, enum: [WECHAT, ALIPAY, BANK, DCEP] }
+    SignedCallback:
+      allOf:
+        - $ref: '#/components/schemas/Callback'
+        - type: object
+          required: [sign]
+          properties:
+            sign: { type: string, description: 本地模拟回调凭据 }
+    Toggle:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }

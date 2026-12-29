@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 108" fill="none">
+ <defs>
+  <linearGradient id="book" x1=".01" y1="0" x2=".83" y2="1"><stop stop-color="#e1cfff"/><stop offset=".26" stop-color="#c1a0ff"/><stop offset=".59" stop-color="#9971fd"/><stop offset="1" stop-color="#7042e6"/></linearGradient>
+  <linearGradient id="end"><stop stop-color="#5a31dd"/><stop offset=".28" stop-color="#bf99ff"/><stop offset=".64" stop-color="#9066ff"/><stop offset="1" stop-color="#6830d9"/></linearGradient>
+  <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#9165ec"/><stop offset=".4" stop-color="#eee8ff"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#c2b9f8"/></linearGradient>
+  <filter id="b" x="-60%" y="-100%" width="220%" height="320%"><feGaussianBlur stdDeviation="4.5"/></filter>
+ </defs>
+ <ellipse cx="68" cy="91" rx="30" ry="5" filter="url(#b)" fill="#6233d7" opacity=".28"/>
+ <g transform="rotate(-12 66 54)">
+  <path d="m39 16 60 7q4 1 4 5v65q0 4-5 4l-60-8q-8-2-8-11V23Z" fill="#5731c4"/>
+  <path d="m38 70 62 8v16l-62-8q-6-2-6-9Z" fill="url(#paper)"/>
+  <path d="m42 78 57 8m-60-5 60 8" stroke="#a599e8" stroke-opacity=".45" stroke-width=".8"/>
+  <path d="m30 77V18q0-12 12-11l10 2v64l-12-1q-9-1-8 9Z" fill="url(#end)"/>
+  <path d="m40 7 58 8q5 .7 5 5v60q0 3-4 3l-59-9q-8-1-10 6V16q.5-10 10-9Z" fill="url(#book)" stroke="#d7beff" stroke-width="1.2"/>
+  <path d="M44 8v66" stroke="#6031c9" stroke-width="2" opacity=".45"/><path d="M46 9v65" stroke="#e6d5ff" stroke-width="1.6" opacity=".75"/>
+  <path d="m77 84 11 1.7v15l-5.5-4-5.5 2.8Z" fill="#8140ed"/>
+  <g transform="matrix(1 .145 0 1 54 20)" fill="#fbf8ff">
+   <rect x="14" y="4" width="12" height="10" rx="2.6"/>
+   <path d="M20 12v8M6 27v-8h28v8M20 20v7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <rect x=".5" y="25" width="11" height="10" rx="2.5"/><rect x="14.5" y="25" width="11" height="10" rx="2.5"/><rect x="28.5" y="25" width="11" height="10" rx="2.5"/>
+  </g>
+ </g>
+</svg>

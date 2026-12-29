@@ -1,0 +1,46 @@
+@startuml 部署图
+!include plantuml.cfg
+title 部署图：运行时节点与制品
+skinparam node {
+  BackgroundColor<<client>> #E8F4FC
+  BackgroundColor<<app>> #FFF8E7
+  BackgroundColor<<data>> #EEF8EE
+  BackgroundColor<<ext>> #F5F0FA
+}
+
+node "客户终端" <<client>> {
+  artifact "Vue 单页应用\n客户门户 + 管理端" as SPA
+}
+
+node "应用主机\n(演示本机 / 服务器)" <<app>> {
+  artifact "PaySafe-Portal.jar\nSpring Boot :8097" as JAR
+  artifact "内嵌 Tomcat" as TOMCAT
+  database "H2 内存库\n(demo 配置)" as H2
+  JAR -[hidden]-> TOMCAT
+}
+
+node "持久化与缓存（非 demo）" <<data>> {
+  database "MySQL 8\n订单/支付/优惠/通知/审计" as MYSQL
+  database "Redis :6380\n支付互斥锁 (V2)" as REDIS
+}
+
+cloud "外部依赖" <<ext>> {
+  node "支付渠道网关\n微信/支付宝/银行卡/数币" as PAYGW
+  node "通知通道\n站内信/邮件/短信 Mock" as NTFGW
+}
+
+SPA --> JAR : HTTPS/HTTP\nREST JSON
+JAR --> H2 : JDBC\n(demo 默认)
+JAR ..> MYSQL : JDBC\n(非 demo)
+JAR ..> REDIS : SETNX 互斥
+JAR --> PAYGW : 发起支付/退款
+PAYGW --> JAR : 异步回调\n/api/notify/payment
+JAR --> NTFGW : 异步投递消息
+
+note right of JAR
+  分层 B/S：浏览器只跑表现层；
+  业务、领域、数据访问均在 JAR 内。
+  可修改性靠适配器热插拔；
+  可用性靠回调幂等与通知重试。
+end note
+@enduml

@@ -1,0 +1,35 @@
+@startuml 顺序图-支付回调
+!include plantuml.cfg
+title 顺序图：UC04 支付回调确认
+actor 支付渠道
+participant "通知控制器" as NC
+participant "支付服务" as PS
+participant "订单状态机" as SM
+participant "支付流水Mapper" as PM
+participant "事件发布器" as EV
+participant "通知监听器" as NL
+actor 通知通道 as NT
+
+支付渠道 -> NC : POST /api/notify/payment\n(密钥/单号/流水)
+NC -> PS : 处理回调(...)
+
+alt 密钥错误或流水不匹配
+  PS --> NC : 拒绝
+  NC --> 支付渠道 : 4xx
+else 幂等：已是已支付
+  PS --> NC : OK（忽略重复）
+  NC --> 支付渠道 : 200
+else 首次成功回调
+  PS -> SM : paySuccess(订单)\nPAYING→PAID
+  PS -> PM : 流水置 SUCCESS
+  PS -> EV : 发布支付成功事件
+  note right of EV
+    事务提交后再投递；
+    监听器异步多通道发送
+  end note
+  EV -> NL : 异步投递
+  NL -> NT : 站内信/邮件/短信
+  PS --> NC : OK
+  NC --> 支付渠道 : 200
+end
+@enduml

@@ -1,0 +1,40 @@
+@startuml 模式类图-策略
+!include plantuml.cfg
+title 模式类图：策略（行为型，优惠计价）
+skinparam classAttributeIconSize 0
+
+class "优惠引擎\nPromoEngine" as PromoEngine {
+  -strategyMap: Map
+  +calculate(amount, ruleId): BigDecimal
+  +apply(amount, rule): BigDecimal
+}
+
+interface "优惠策略\nPromoStrategy" as PromoStrategy {
+  +supportType(): String
+  +quote(amount, rule): BigDecimal
+}
+
+class "满减策略" as FullReductionStrategy {
+  满 threshold 减 discountValue
+}
+class "折扣策略" as DiscountStrategy {
+  按折扣系数计价
+}
+
+class "优惠规则 PromoRule" as PromoRule {
+  +ruleType: String
+  +threshold: BigDecimal
+  +discountValue: BigDecimal
+  +enabled: boolean
+}
+
+PromoEngine --> PromoStrategy : 按 ruleType 选择
+PromoStrategy <|.. FullReductionStrategy
+PromoStrategy <|.. DiscountStrategy
+PromoEngine ..> PromoRule
+
+note bottom
+  重构前：计价逻辑写死在下单方法里，加一种优惠就要改订单服务。
+  重构后：满减、折扣各自一个策略，引擎按规则类型插拔。
+end note
+@enduml

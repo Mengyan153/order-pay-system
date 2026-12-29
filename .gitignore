@@ -1,0 +1,12 @@
+backend/target/
+backend/target-standalone/
+frontend/node_modules/
+frontend/dist/
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store
+output/
+release/
+.playwright-cli/

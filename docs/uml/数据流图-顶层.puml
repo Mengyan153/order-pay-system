@@ -1,0 +1,25 @@
+@startuml 数据流图-顶层
+!include plantuml.cfg
+title 数据流图（顶层 / 上下文图）
+
+rectangle "客户" as C #E8F4FC
+rectangle "管理员" as A #E8F4FC
+rectangle "支付渠道网关" as P #F5F0FA
+rectangle "通知通道" as N #F5F0FA
+
+rectangle "隐私合规的多渠道支付\n与智能通知订单系统" as S #FFF8E7
+
+C --> S : 注册登录 / 下单支付 / 查单退款
+S --> C : 订单状态 / 脱敏回执 / 页面数据
+A --> S : 登录 / 配置优惠 / 审计查询 / 重试
+S --> A : 经营汇总 / 全量订单 / 审计结果
+S --> P : 发起支付 / 退款请求
+P --> S : 支付成功/失败回调
+S --> N : 站内信 / 邮件 / 短信内容
+N --> S : 投递结果（成功/失败）
+
+note bottom of S
+  顶层 DFD：系统视为黑盒，
+  只描述与外部实体的数据交换边界。
+end note
+@enduml

@@ -1,0 +1,31 @@
+@startuml 顺序图-通知重试
+!include plantuml.cfg
+title 顺序图：UC10 失败通知重试
+actor 管理员
+participant "通知控制器" as NC
+participant "通知重试服务" as RS
+participant "通知日志Mapper" as NM
+database "通知日志表" as DB
+
+管理员 -> NC : 重试失败通知(id)
+NC -> RS : 单条重试(id)
+RS -> NM : 按 id 查询
+NM -> DB
+DB --> NM : 状态=失败, 重试次数<3
+NM --> RS
+RS -> NM : 条件更新\n失败且次数未变 → 成功，次数+1
+NM -> DB
+alt 更新成功
+  DB --> RS : 影响行数 = 1
+  RS --> NC : 最新记录
+  NC --> 管理员 : 重试成功
+else 并发已改写
+  DB --> RS : 影响行数 = 0
+  RS --> NC : 请刷新后再试
+end
+
+note over RS
+  定时任务使用同一更新条件，
+  并要求距上次尝试已满 15s / 30s / 60s。
+end note
+@enduml

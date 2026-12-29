@@ -1,0 +1,29 @@
+@startuml 活动图-管理端经营配置
+!include plantuml.cfg
+title 活动图：管理端经营与配置
+start
+:打开管理端登录页;
+:填入演示密码 / 管理员密码;
+if (鉴权通过?) then (是)
+  :建立 HttpOnly 会话\n并标记管理端门户;
+  :查看经营概览（7/30 天趋势）;
+  fork
+    :全量订单检索与分页;
+    if (需要关单/退款?) then (是)
+      :调用生命周期接口;
+      :写隐私审计日志;
+    else (否)
+    endif
+  fork again
+    :配置优惠规则启停与试算;
+  fork again
+    :查看失败通知并手动重试;
+  fork again
+    :查询隐私审计日志;
+  end fork
+  stop
+else (否)
+  :拒绝访问管理端;
+  stop
+endif
+@enduml
